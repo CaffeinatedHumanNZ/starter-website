@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wiki-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <ul>
+          <li><a href="#page1" data-page="page1" data-title="Text Document" data-types="(.txt, .md, .csv, .log, .json, .xml, .html)">Page 1 Text Document</a></li>
+          <li><a href="#page2" data-page="page2" data-title="Sound" data-types="(.mp3, .wav, .ogg, .m4a)">Page 2 Sound</a></li>
+          <li><a href="#page3" data-page="page3" data-title="Video" data-types="(.mp4, .webm, .mkv, .ogg)">Page 3 Video</a></li>
+          <li><a href="#page4" data-page="page4" data-title="Image Viewer" data-types="(.png, .jpg, .jpeg, .gif, .webp)">Page 4 Image Viewer</a></li>
+          <li><a href="#page5" data-page="page5" data-title="PDF Viewer" data-types="(.pdf)">Page 5 PDF Viewer</a></li>
+        </ul>
+      </div>
+
+      <div class="visitor-box">
+        <div id="visitCounter" class="file-name">Visits: 1</div>
+        <button id="resetVisitsBtn" type="button" class="reset-btn">Reset</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <h2 class="section-heading">
+        <span id="main-heading">Text Document</span>
+        <span id="type-badge" class="supported-types">(.txt, .md, .csv, .log, .json, .xml, .html)</span>
+      </h2>
+
+      <!-- Page 1: Text Document -->
+      <section id="page1" class="page-content active">
+        <div class="viewer-controls">
+          <label for="textPicker" class="file-label">Choose Text</label>
+          <input type="file" id="textPicker" accept=".txt,.md,.csv,.log,.json,.xml,.html" hidden>
+          <span id="textFileName" class="file-name">No file chosen</span>
+        </div>
+        <pre id="textDisplay" class="text-display"></pre>
+      </section>
+
+      <!-- Page 2: Audio -->
+      <section id="page2" class="page-content">
+        <div class="viewer-controls">
+          <label for="audioPicker" class="file-label">Choose Audio</label>
+          <input type="file" id="audioPicker" accept="audio/*" hidden>
+          <span id="audioFileName" class="file-name">No file chosen</span>
+        </div>
+        <audio id="audioPlayer" controls></audio>
+      </section>
+
+      <!-- Page 3: Video -->
+      <section id="page3" class="page-content">
+        <div class="viewer-controls">
+          <label for="videoPicker" class="file-label">Choose Video</label>
+          <input type="file" id="videoPicker" accept="video/*,.mkv" hidden>
+          <span id="videoFileName" class="file-name">No file chosen</span>
+        </div>
+        <video id="videoPlayer" controls style="max-width: 100%;"></video>
+      </section>
+
+      <!-- Page 4: Image Viewer -->
+      <section id="page4" class="page-content">
+        <div class="viewer-controls">
+          <label for="imagePicker" class="file-label">Choose Images</label>
+          <input type="file" id="imagePicker" accept="image/*" multiple hidden>
+          <button type="button" id="prevBtn" disabled>Previous</button>
+          <button type="button" id="nextBtn">Next</button>
+          <span id="counter" class="file-name">Image 1</span>
+        </div>
+        <img id="viewer" src="1.png" alt="Selected media preview">
+      </section>
+
+      <!-- Page 5: PDF Viewer -->
+      <section id="page5" class="page-content">
+        <div class="viewer-controls">
+          <label for="pdfPicker" class="file-label">Choose PDF</label>
+          <input type="file" id="pdfPicker" accept=".pdf,application/pdf" hidden>
+          <span id="pdfFileName" class="file-name">No file chosen</span>
+        </div>
+        <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

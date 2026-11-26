@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #161616;
+  color: #e2e2e2;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: #f3bf10;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffd84d;
+  text-decoration: underline;
+}
+
+.wiki-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside.sidebar {
+  width: 210px;
+  background: #111111;
+  padding: 16px 14px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+.sidebar-section ul {
+  list-style: none;
+}
+
+.sidebar-section li {
+  margin-bottom: 6px;
+}
+
+.main-panel {
+  flex: 1;
+  background: #1e1e1e;
+  border-left: 2px solid #f3bf10;
+  border-bottom: 1px solid #333333;
+  padding: 16px 28px 40px;
+  min-width: 0;
+}
+
+h2.section-heading {
+  font-family: "Courier New", monospace;
+  font-size: 21px;
+  font-weight: bold;
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 4px;
+  margin: 10px 0 14px;
+  color: #f3bf10;
+  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.supported-types {
+  font-size: 13px;
+  font-weight: normal;
+  color: #a0a0a0;
+  text-transform: none;
+}
+
+.page-content {
+  display: none;
+}
+
+.page-content.active {
+  display: block;
+}
+
+.viewer-controls {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewer-controls button,
+.file-label {
+  background: #111111;
+  color: #f3bf10;
+  border: 1px solid #f3bf10;
+  padding: 5px 12px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.viewer-controls button:hover:not(:disabled),
+.file-label:hover {
+  background: #f3bf10;
+  color: #111111;
+}
+
+.viewer-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.file-name {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.text-display {
+  background: #141414;
+  border: 1px solid #3a3a3a;
+  padding: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  color: #e2e2e2;
+  min-height: 200px;
+  display: none;
+}
+
+#viewer {
+  max-width: 100%;
+  max-height: 80vh;
+}
+
+#pdfFrame {
+  width: 100%;
+  height: 750px;
+  border: 1px solid #3a3a3a;
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .wiki-wrapper {
+    flex-direction: column;
+  }
+
+  aside.sidebar {
+    width: 100%;
+    border-bottom: 2px solid #f3bf10;
+  }
+
+  .main-panel {
+    border-left: none;
+  }
+}
+
